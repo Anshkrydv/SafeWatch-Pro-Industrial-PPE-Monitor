@@ -1,5 +1,7 @@
 # 🦺 SafeWatch Pro – Industrial PPE Safety Monitor
 
+![SafeWatch Dashboard](assets/dashboard_basic.png)
+
 Real-time PPE compliance detection, alert generation, and incident logging
 for industrial environments — powered by **YOLOv8**, **OpenCV**, and **Streamlit**.
 
