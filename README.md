@@ -5,6 +5,12 @@
 Real-time PPE compliance detection, alert generation, and incident logging
 for industrial environments — powered by **YOLOv8**, **OpenCV**, and **Streamlit**.
 
+## 🎯 Problem Statement
+
+Industrial environments face safety risks due to missing PPE such as helmets, safety vests, gloves, and eye protection. Manual monitoring is inefficient and prone to delays.
+
+SafeWatch Pro automates PPE compliance monitoring using computer vision, generating real-time alerts, logging incidents, and providing analytics dashboards for safety teams.
+
 ---
 
 ## ✨ Features
@@ -18,7 +24,47 @@ for industrial environments — powered by **YOLOv8**, **OpenCV**, and **Streaml
 | **Zone Management** | Per-zone PPE requirements, occupancy limits, and heatmap |
 | **Analytics Dashboard** | Compliance trends, violation breakdown, severity distribution |
 | **Demo Mode** | Animated synthetic scene — no camera or GPU needed |
+ ---
 
+## 📸 Dashboard Preview
+
+### Live Monitoring
+
+![Live Dashboard](assets/dashboard_basic.png)
+
+### Alert Generation
+
+![Alerts](assets/dashboard_working.png)
+
+### Analytics Dashboard
+
+![Analytics](assets/analytics1.png)
+![Analytics](assets/analytics2.png)
+![Analytics](assets/analytics3.png)
+
+---
+## 🏗 System Architecture
+
+```text
+Video Input
+(Webcam / RTSP / MP4 / Demo)
+            │
+            ▼
+YOLOv8 PPE Detection
+            │
+            ▼
+Violation Detection
+            │
+            ▼
+Alert Escalation
+(INFO → WARNING → CRITICAL)
+            │
+            ▼
+Incident Logging (SQLite)
+            │
+            ▼
+Analytics Dashboard (Streamlit)
+```
 ---
 
 ## 🏗 Project Structure
@@ -34,6 +80,17 @@ safety_monitor/
 └── data/
     └── incidents.db    ← Auto-created at runtime
 ```
+
+---
+## ⚙ Tech Stack
+
+| Category | Tools |
+|----------|--------|
+| Computer Vision | YOLOv8, OpenCV |
+| Backend | Python, SQLite |
+| Dashboard | Streamlit, Plotly |
+| Data | Pandas, NumPy |
+| Deployment | Git, GitHub |
 
 ---
 
@@ -88,6 +145,17 @@ model.train(
     imgsz = 640,
 )
 ```
+
+---
+## 🎥 Supported Inputs
+
+✅ Webcam
+
+✅ RTSP CCTV Stream
+
+✅ MP4 Video Input
+
+✅ Demo Simulation
 
 ---
 
@@ -173,3 +241,25 @@ logger.export_json("report_2024.json")
 ## 📄 License
 
 MIT — free to use in commercial and personal projects.
+
+---
+
+## 🔮 Future Improvements
+
+- Multi-camera support
+- Kafka/Redis event streaming
+- Cloud deployment
+- Email/SMS alerts
+- Edge deployment on Jetson Nano
+- Mobile notifications
+
+---
+## 👨‍💻 Author
+
+**Ansh Kumar**
+
+GitHub:
+
+https://github.com/Anshkrydv
+
+---
